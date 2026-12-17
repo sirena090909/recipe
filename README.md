@@ -1,70 +1,95 @@
-# Recipe App
 
-A web app for finding recipes by keyword, by category or at random. Each recipe opens in a window with the photo, ingredients, step-by-step instructions and a video link.
+# 🍽️ Приложение для поиска рецептов (Recipe App)
 
-**Author:** Sirena Mansurova, SCA 25C
-**Live demo:** [add your link here]
+Веб-приложение для поиска рецептов по ключевым словам, категориям или в случайном порядке. Каждый рецепт открывается в отдельном окне с фотографией, ингредиентами, пошаговой инструкцией по приготовлению и ссылкой на видео.
 
-## Features
+**Автор:** Sirena Mansurova, SCA 25C  
 
-- Search recipes by keyword (for example `chicken` or `pasta`)
-- **Random recipe** button
-- Filter by **category**, loaded from the API
-- Sort results: default, A–Z or Z–A
-- Save favorite recipes and view them under **Saved recipes**
-- Recipe window with photo, ingredients, instructions and a video link
-- Copy a shopping list of the ingredients
-- Light and dark theme, remembered between visits
-- Works on desktop and mobile
+## ✨ Возможности
 
-## The 5 added JavaScript functions
+- 🔍 Поиск рецептов по ключевым словам (например, `chicken` или `pasta`).
+- 🎲 Кнопка «Случайный рецепт» (Random Recipe).
+- 📂 Фильтрация рецептов по категориям, загружаемым из API.
+- 🔤 Сортировка результатов: по умолчанию, от А до Я и от Я до А.
+- ❤️ Добавление рецептов в избранное.
+- 📖 Просмотр сохранённых рецептов в разделе Saved Recipes.
+- 🖼️ Окно с подробной информацией о рецепте: фотография, ингредиенты, инструкция и ссылка на видео.
+- 🛒 Копирование списка ингредиентов для покупок.
+- 🌙 Светлая и тёмная темы оформления с сохранением настроек.
+- 📱 Адаптивный дизайн для компьютеров, планшетов и мобильных устройств.
 
-| Function | What it does |
-| --- | --- |
-| `sortRecipes()` | Sorts the visible recipes: default, A–Z or Z–A |
-| `filterByCategory()` (with `loadCategories()`) | Fills the category list from the API and filters by it |
-| `toggleFavorite()` (with `showFavorites()`) | Saves or removes a recipe and shows the saved list |
-| `openRecipeModal()` | Opens the recipe window with full details |
-| `copyShoppingList()` | Copies the ingredients as a shopping list |
+## 🛠️ 5 добавленных функций JavaScript
 
-## Technologies
+| Функция | Описание |
+|---|---|
+| `sortRecipes()` | Сортирует отображаемые рецепты: по умолчанию, от А до Я или от Я до А. |
+| `filterByCategory()` (вместе с `loadCategories()`) | Загружает категории из API и фильтрует рецепты. |
+| `toggleFavorite()` (вместе с `showFavorites()`) | Добавляет рецепты в избранное, удаляет их и показывает сохранённый список. |
+| `openRecipeModal()` | Открывает окно с полной информацией о рецепте. |
+| `copyShoppingList()` | Копирует ингредиенты рецепта в виде списка покупок. |
 
-- HTML5, CSS3, JavaScript (no frameworks, no build step)
-- `fetch()` for API requests
-- `localStorage` for favorites and theme
-- Native `<dialog>` element for the recipe window
-- Google Fonts: Fraunces and DM Sans
+## 💻 Используемые технологии
 
-## API
+- HTML5 — структура страницы.
+- CSS3 — стилизация, адаптивный дизайн и темы оформления.
+- JavaScript — логика приложения и взаимодействие с пользователем.
+- `fetch()` — получение данных из API.
+- `localStorage` — сохранение избранных рецептов и темы оформления.
+- HTML `<dialog>` — отображение окна с подробностями рецепта.
+- Google Fonts — Fraunces и DM Sans.
 
-[TheMealDB](https://www.themealdb.com/api.php) (free test key `1`)
+## 🌐 API
 
-```
-Base: https://www.themealdb.com/api/json/v1/1/
+В проекте используется бесплатный API **TheMealDB**.
 
-search.php?s=<keyword>     search by name
-random.php                 random recipe
-categories.php             list of categories
-filter.php?c=<category>    recipes in a category
-lookup.php?i=<id>          full recipe by id
-```
+Сайт: https://www.themealdb.com/api.php
 
-## Project structure
+Тестовый API-ключ: `1`
 
-```
-index.html   page structure and recipe window
-style.css    design, themes, responsive layout
-script.js    API requests and all functions
-README.md    this file
+Базовый URL:
+
+```text
+https://www.themealdb.com/api/json/v1/1/
 ```
 
-## How to run
+Используемые запросы:
 
-1. Download or clone the project.
-2. Open `index.html` in a browser. No server or installation is needed.
-3. An internet connection is required to load recipes, photos and fonts.
+| Запрос | Назначение |
+|---|---|
+| `search.php?s=<keyword>` | Поиск рецептов по названию |
+| `random.php` | Получение случайного рецепта |
+| `categories.php` | Получение списка категорий |
+| `filter.php?c=<category>` | Фильтрация по категории |
+| `lookup.php?i=<id>` | Получение полной информации о рецепте |
 
-## Notes
+## 📁 Структура проекта
 
-- Saved recipes and theme are stored only in your browser.
-- Category results from the API contain only a name and a photo, so full details are loaded when you open a recipe.
+```text
+Recipe-App/
+│
+├── index.html    # Структура страницы и окно рецепта
+├── style.css     # Стили, темы и адаптивный дизайн
+├── script.js     # API-запросы и JavaScript-функции
+└── README.md     # Описание проекта
+```
+
+## 🚀 Как запустить проект
+
+1. Скачайте или клонируйте репозиторий.
+2. Откройте папку проекта.
+3. Запустите файл `index.html` в браузере.
+4. Убедитесь, что есть подключение к интернету для загрузки рецептов, фотографий и шрифтов.
+
+Установка дополнительных программ и сервер не требуются.
+
+## 📝 Дополнительная информация
+
+- Избранные рецепты и настройки темы сохраняются в `localStorage` браузера.
+- Данные хранятся локально на устройстве пользователя.
+- Результаты фильтрации по категориям содержат название и фотографию рецепта.
+- Полная информация о рецепте загружается при его открытии.
+
+---
+
+**Разработчик:** Sirena Mansurova  
+**Группа:** SCA 25C
